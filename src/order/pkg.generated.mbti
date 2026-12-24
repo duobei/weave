@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "duobei/weave/src/order"
+
+import {
+  "duobei/weave/src/pred",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn compute_ordering(Array[@pred.Attrs], OrderMode) -> (Array[Int32], Array[UInt64], ZOrderSpec)
+
+pub fn extract_exact_ranges(Array[@pred.Attrs], @pred.Predicate) -> (Array[PosRange], Int32)
+
+pub fn merge_ranges(Array[PosRange], Double) -> Array[PosRange]
+
+pub fn morton_conservative_cover(Array[UInt64], ZOrderSpec, OrderMode, Array[Int32], Array[Int32], UInt64) -> Array[PosRange]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum OrderMode {
+  ZOrder
+  LabelFirst
+  ZFirst
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PosRange {
+  l : Int32
+  r : Int32
+}
+pub fn PosRange::len(Self) -> Int32
+
+pub struct ZOrderSpec {
+  mins : Array[Int32]
+  maxs : Array[Int32]
+  bits_per_dim : Int32
+}
+pub fn ZOrderSpec::encode(Self, Array[Int32]) -> UInt64
+pub fn ZOrderSpec::from_attrs(Array[@pred.Attrs]) -> Self
+
+// Type aliases
+
+// Traits

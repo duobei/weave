@@ -1,0 +1,6 @@
+import {
+  "duobei/weave/src/dist",
+  "duobei/weave/src/heap",
+  "duobei/weave/src/order",
+  "duobei/weave/src/pred",
+}

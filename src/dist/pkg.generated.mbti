@@ -1,0 +1,35 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "duobei/weave/src/dist"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Metric {
+  L2Sq
+  Cosine
+  NegDot
+}
+
+pub struct VectorStore {
+  dim : Int32
+  count : Int32
+  data : FixedArray[Float]
+  metric : Metric
+}
+pub fn VectorStore::distance_id(Self, Int32, Int32) -> Float
+pub fn VectorStore::distance_query(Self, Array[Float], Int32) -> Float
+pub fn VectorStore::from_flat(Int32, FixedArray[Float], metric? : Metric) -> Self
+pub fn VectorStore::l2_sq_id(Self, Int32, Int32) -> Float
+pub fn VectorStore::l2_sq_query(Self, Array[Float], Int32) -> Float
+pub fn VectorStore::new(Int32, Array[Array[Float]], metric? : Metric) -> Self
+
+// Type aliases
+
+// Traits

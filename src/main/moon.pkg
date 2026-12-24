@@ -1,0 +1,5 @@
+import {
+  "duobei/weave/src/bench",
+}
+
+pkgtype(kind: "executable")

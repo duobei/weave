@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "duobei/weave/src/search"
+
+import {
+  "duobei/weave/src/heap",
+  "duobei/weave/src/index",
+  "duobei/weave/src/pred",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn exact_filtered_search(@index.WeaveIndex, Array[Float], @pred.Predicate, Int32) -> Array[@heap.Neighbor]
+
+pub fn search(@index.WeaveIndex, @index.SearchScratch, Array[Float], @pred.Predicate, Int32, config? : SearchConfig) -> SearchResult
+
+// Errors
+
+// Types and methods
+pub(all) struct SearchConfig {
+  ef_search : Int32
+  mode : SearchMode
+  rho : Double
+  num_entries : Int32
+  cross_hop : Int32
+}
+pub fn SearchConfig::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SearchMode {
+  RangeBased
+  SummaryGuided
+  PostFilter
+}
+
+#derive(@debug.Debug)
+pub(all) struct SearchResult {
+  neighbors : Array[@heap.Neighbor]
+  dist_comps : Int32
+}
+
+// Type aliases
+
+// Traits

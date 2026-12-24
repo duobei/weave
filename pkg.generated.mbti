@@ -1,0 +1,59 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "duobei/weave"
+
+import {
+  "duobei/weave/src/dist",
+  "duobei/weave/src/heap",
+  "duobei/weave/src/index",
+  "duobei/weave/src/order",
+  "duobei/weave/src/pred",
+  "duobei/weave/src/search",
+}
+
+// Values
+pub fn build(Int32, Array[Array[Float]], Array[@pred.Attrs], config? : @index.BuildConfig) -> @index.WeaveIndex
+
+pub fn exact_search(@index.WeaveIndex, Array[Float], @pred.Predicate, Int32) -> Array[@heap.Neighbor]
+
+pub fn merge_ranges(Array[@order.PosRange], Double) -> Array[@order.PosRange]
+
+pub fn morton_cover(@index.WeaveIndex, Array[Int32], Array[Int32], UInt64) -> Array[@order.PosRange]
+
+pub fn new_scratch(@index.WeaveIndex) -> @index.SearchScratch
+
+pub fn search(@index.WeaveIndex, @index.SearchScratch, Array[Float], @pred.Predicate, Int32, config? : @search.SearchConfig) -> @search.SearchResult
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @pred {type Attrs}
+
+pub using @index {type BuildConfig}
+
+pub using @pred {type CmpOp}
+
+pub using @dist {type Metric}
+
+pub using @heap {type Neighbor}
+
+pub using @order {type OrderMode}
+
+pub using @order {type PosRange}
+
+pub using @pred {type Predicate}
+
+pub using @search {type SearchConfig}
+
+pub using @search {type SearchMode}
+
+pub using @search {type SearchResult}
+
+pub using @index {type SearchScratch}
+
+pub using @pred {type Tri}
+
+pub using @index {type WeaveIndex}
+
+// Traits

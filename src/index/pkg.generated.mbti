@@ -1,0 +1,76 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "duobei/weave/src/index"
+
+import {
+  "duobei/weave/src/dist",
+  "duobei/weave/src/heap",
+  "duobei/weave/src/order",
+  "duobei/weave/src/pred",
+}
+
+// Values
+pub fn build_segment_rng(@dist.VectorStore, Int32, Int32, Int32, Int32, Bool) -> Array[Array[Int32]]
+
+// Errors
+
+// Types and methods
+pub(all) struct BuildConfig {
+  max_deg : Int32
+  ef_construct : Int32
+  order_mode : @order.OrderMode
+  metric : @dist.Metric
+  track_per_label_mbr : Bool
+  max_per_label_cardinality : Int32
+  max_label_bitmap_bits : Int32
+  keep_pruned : Bool
+}
+pub fn BuildConfig::default() -> Self
+
+pub struct SearchScratch {
+  n : Int32
+  num_nodes : Int32
+  visited : FixedArray[Int32]
+  mut stamp : Int32
+  seen_cand : FixedArray[Int32]
+  seen_inter : FixedArray[Int32]
+  mut cand_stamp : Int32
+  reject_cache : FixedArray[Int32]
+  cand_q : @heap.MinHeap
+}
+pub fn SearchScratch::is_visited(Self, Int32) -> Bool
+pub fn SearchScratch::mark_cand_if_new(Self, Int32) -> Bool
+pub fn SearchScratch::mark_inter_if_new(Self, Int32) -> Bool
+pub fn SearchScratch::mark_visited(Self, Int32) -> Unit
+pub fn SearchScratch::new(WeaveIndex) -> Self
+pub fn SearchScratch::node_rejected(Self, WeaveIndex, Int32, @pred.Predicate) -> Bool
+pub fn SearchScratch::reset_expand(Self) -> Unit
+pub fn SearchScratch::reset_query(Self) -> Unit
+
+pub struct SegNode {
+  l : Int32
+  r : Int32
+  layer : Int32
+  left_child : Int32
+  right_child : Int32
+  summary : @pred.SegmentSummary
+}
+
+pub struct WeaveIndex {
+  n : Int32
+  dim : Int32
+  max_deg : Int32
+  num_layers : Int32
+  order_mode : @order.OrderMode
+  vectors : @dist.VectorStore
+  sorted_attrs : Array[@pred.Attrs]
+  orig_ids : Array[Int32]
+  zkeys_sorted : Array[UInt64]
+  zspec : @order.ZOrderSpec
+  nodes : Array[SegNode]
+  layer_adj : Array[Array[Array[Int32]]]
+}
+pub fn WeaveIndex::build(Int32, Array[Array[Float]], Array[@pred.Attrs], config? : BuildConfig) -> Self
+
+// Type aliases
+
+// Traits

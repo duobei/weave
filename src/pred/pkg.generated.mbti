@@ -1,0 +1,85 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "duobei/weave/src/pred"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Attrs {
+  nums : Array[Int32]
+  label : Int32
+}
+pub fn Attrs::categorical(Int32) -> Self
+pub fn Attrs::hybrid(Array[Int32], Int32) -> Self
+pub fn Attrs::numeric(Array[Int32]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CmpOp {
+  Eq
+  Ne
+  Lt
+  Le
+  Gt
+  Ge
+}
+
+pub struct LabelBitmap {
+  enabled : Bool
+  words : FixedArray[UInt64]
+  num_labels : Int32
+  min_label : Int32
+}
+pub fn LabelBitmap::contains(Self, Int32) -> Bool
+pub fn LabelBitmap::disabled() -> Self
+pub fn LabelBitmap::empty(Int32, Int32) -> Self
+pub fn LabelBitmap::is_only(Self, Int32) -> Bool
+pub fn LabelBitmap::singleton(Int32, Int32, Int32) -> Self
+pub fn LabelBitmap::union(Self, Self) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Predicate {
+  AlwaysTrue
+  AlwaysFalse
+  NumCmp(Int32, CmpOp, Int32)
+  NumRange(Int32, Int32, Int32)
+  CrossCmp(Int32, CmpOp, Int32)
+  LabelEq(Int32)
+  LabelIn(Array[Int32])
+  And(Predicate, Predicate)
+  Or(Predicate, Predicate)
+  Not(Predicate)
+}
+pub fn Predicate::eval(Self, Attrs) -> Bool
+
+pub struct SegmentSummary {
+  mbr_min : FixedArray[Int32]
+  mbr_max : FixedArray[Int32]
+  labels : LabelBitmap
+  per_label_ids : Array[Int32]
+  per_label_min : Array[FixedArray[Int32]]
+  per_label_max : Array[FixedArray[Int32]]
+}
+pub fn SegmentSummary::eval(Self, Predicate) -> Tri
+pub fn SegmentSummary::from_leaf(Attrs, Int32, Int32, Bool) -> Self
+pub fn SegmentSummary::merge(Self, Self, Bool) -> Self
+pub fn SegmentSummary::reject(Self, Predicate) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Tri {
+  True
+  False
+  Unknown
+}
+pub fn Tri::and_(Self, Self) -> Self
+pub fn Tri::not_(Self) -> Self
+pub fn Tri::or_(Self, Self) -> Self
+
+// Type aliases
+
+// Traits

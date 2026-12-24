@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "duobei/weave/src/bench"
+
+import {
+  "duobei/weave/src/heap",
+  "duobei/weave/src/order",
+  "duobei/weave/src/pred",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn generate_hybrid_dataset(Int32, Int32, Int32, UInt64) -> (Array[Array[Float]], Array[@pred.Attrs])
+
+pub fn recall_at_k(Array[@heap.Neighbor], Array[@heap.Neighbor]) -> Double
+
+pub fn run_hybrid_benchmark(Int32, Int32, Int32, Int32, Int32, @order.OrderMode) -> Array[BenchStats]
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) struct BenchStats {
+  name : String
+  recall_at_k : Double
+  avg_dist_comps : Double
+  queries : Int32
+}
+
+pub struct Rng {
+  mut state : UInt64
+}
+pub fn Rng::new(UInt64) -> Self
+pub fn Rng::next_float(Self) -> Float
+pub fn Rng::next_int(Self, Int32) -> Int32
+pub fn Rng::next_u64(Self) -> UInt64
+
+// Type aliases
+
+// Traits

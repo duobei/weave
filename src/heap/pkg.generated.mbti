@@ -1,0 +1,52 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "duobei/weave/src/heap"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct MaxHeap {
+  items : Array[Neighbor]
+}
+pub fn MaxHeap::clear(Self) -> Unit
+pub fn MaxHeap::len(Self) -> Int32
+pub fn MaxHeap::new() -> Self
+pub fn MaxHeap::peek(Self) -> Neighbor?
+pub fn MaxHeap::pop(Self) -> Neighbor?
+pub fn MaxHeap::push(Self, Neighbor) -> Unit
+
+pub struct MinHeap {
+  items : Array[Neighbor]
+}
+pub fn MinHeap::clear(Self) -> Unit
+pub fn MinHeap::is_empty(Self) -> Bool
+pub fn MinHeap::len(Self) -> Int32
+pub fn MinHeap::new() -> Self
+pub fn MinHeap::pop(Self) -> Neighbor?
+pub fn MinHeap::push(Self, Neighbor) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Neighbor {
+  id : Int32
+  dist : Float
+}
+
+pub struct TopK {
+  capacity : Int32
+  heap : MaxHeap
+}
+pub fn TopK::into_sorted(Self) -> Array[Neighbor]
+pub fn TopK::is_full(Self) -> Bool
+pub fn TopK::len(Self) -> Int32
+pub fn TopK::new(Int32) -> Self
+pub fn TopK::try_push(Self, Int32, Float) -> Bool
+pub fn TopK::worst_dist(Self) -> Float
+
+// Type aliases
+
+// Traits

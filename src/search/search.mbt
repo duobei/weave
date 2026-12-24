@@ -434,7 +434,8 @@ fn sample_range_entries(
   let entries : Array[Int32] = []
   if t >= max_entries {
     for i = 0; i < max_entries; i = i + 1 {
-      let rg = iq[i * t / max_entries]
+      let idx_r = (i.to_int64() * t.to_int64() / max_entries.to_int64()).to_int()
+      let rg = iq[idx_r]
       entries.push(rg.l + (rg.r - rg.l) / 2)
     }
   } else {
@@ -472,6 +473,11 @@ pub fn search(
   if query.length() != idx.dim {
     abort("search: query dimension mismatch")
   }
+  for x in query {
+    if !(x == x && x - x == (0.0 : Float)) {
+      abort("search: non-finite float in query")
+    }
+  }
   if scratch.n != idx.n || scratch.num_nodes != idx.nodes.length() {
     abort("search: SearchScratch does not match index size")
   }
@@ -489,7 +495,11 @@ pub fn search(
     PostFilter => {
       // Standard post-filtering baseline: run an unfiltered beam search with an expanded
       // beam `ef_post` over the global layer-0 graph, then retain qualifying objects.
-      let ef_post = if ef * 4 < idx.n { ef * 4 } else { idx.n }
+      let ef_post = if ef.to_int64() * 4L < idx.n.to_int64() {
+        ef * 4
+      } else {
+        idx.n
+      }
       let beam = @heap.TopK::new(ef_post)
       let ep = idx.n / 2
       scratch.mark_visited(ep)

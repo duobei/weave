@@ -22,8 +22,9 @@ jobs:
 
       - name: Format, check all targets, and run native tests
         run: |
+          moon update
           moon fmt --check
-          moon check --target all --warn-list +73
+          moon check --target all --warn-list +73 --deny-warn
           moon test --target native -v
 
       - name: Build release benchmark binary

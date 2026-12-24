@@ -9,4 +9,6 @@ import {
 
 import {
   "duobei/weave/src/bench",
+  "duobei/weave/src/heap",
+  "moonbitlang/quickcheck",
 } for "test"

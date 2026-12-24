@@ -90,7 +90,11 @@ pub fn LabelBitmap::singleton(
 
 ///|
 pub fn LabelBitmap::union(a : LabelBitmap, b : LabelBitmap) -> LabelBitmap {
-  if !a.enabled || !b.enabled || a.words.length() != b.words.length() {
+  if !a.enabled ||
+    !b.enabled ||
+    a.min_label != b.min_label ||
+    a.num_labels != b.num_labels ||
+    a.words.length() != b.words.length() {
     return LabelBitmap::disabled()
   }
   let n = a.words.length()

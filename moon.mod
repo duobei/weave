@@ -20,3 +20,7 @@ keywords = [
 preferred_target = "native"
 
 description = "经纬 Weave — Composable graph index (iPreGraph) for hybrid vector search in pure MoonBit"
+
+import {
+  "moonbitlang/quickcheck@0.15.2",
+}
